@@ -149,12 +149,29 @@ h1 {
 }
 
 .details {
-  width: min(100% - var(--page-gutter) - var(--page-gutter), 48rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.detail-page {
+  display: grid;
+  place-items: center;
   min-height: 100svh;
-  margin-inline: auto;
-  padding-block: clamp(2.5rem, 7vw, 5rem);
+  min-width: 0;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--page-gutter);
   border-top: 1px solid var(--line);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   text-align: center;
+}
+
+.detail-content {
+  width: min(100%, 48rem);
 }
 
 .details h2 {
@@ -180,11 +197,6 @@ h1 {
 .bio-card {
   padding: clamp(1.5rem, 6vw, 3.75rem) clamp(1.125rem, 5vw, 3.5rem);
   border-radius: clamp(1.5rem, 5vw, 3rem);
-}
-
-.projects {
-  margin-top: clamp(2.75rem, 7vw, 4.5rem);
-  scroll-margin-top: clamp(1rem, 5vh, 3rem);
 }
 
 .project {
@@ -215,14 +227,27 @@ h1 {
   text-underline-offset: 0.23em;
 }
 
-.details-footer {
+.detail-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem clamp(1rem, 4vw, 2rem);
   margin-top: clamp(1.375rem, 4vw, 2.5rem);
+}
+
+.detail-nav .primary-link {
+  margin-top: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
     scroll-snap-type: y mandatory;
+  }
+
+  .details {
+    scroll-behavior: smooth;
   }
 
   .intro-screen,

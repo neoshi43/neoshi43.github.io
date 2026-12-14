@@ -30,28 +30,40 @@
       <a class="text-link intro-link" href="#about">About me <span aria-hidden="true">↓</span></a>
     </div>
 
-    <section class="details" id="about" aria-labelledby="about-title" tabindex="-1">
-      <div class="about" data-tilt="11">
-        <div class="bio-card glass-panel">
-          <h2 id="about-title">About me</h2>
-          <p>I’m Neo Shi, a student developer building responsive websites with HTML, CSS, and JavaScript. I care about clear layouts, readable type, and interactions that feel natural on a phone or desktop.</p>
-          <p>I’m looking for my first opportunity to contribute to a web development team.</p>
-        </div>
-      </div>
+    <div class="details">
+      <section class="detail-page" id="about" aria-labelledby="about-title" tabindex="-1">
+        <div class="detail-content">
+          <div data-tilt="11">
+            <div class="bio-card glass-panel">
+              <h2 id="about-title">About me</h2>
+              <p>I’m Neo Shi, a student developer building responsive websites with HTML, CSS, and JavaScript. I care about clear layouts, readable type, and interactions that feel natural on a phone or desktop.</p>
+              <p>I’m looking for my first opportunity to contribute to a web development team.</p>
+            </div>
+          </div>
 
-      <section class="projects" id="projects" aria-labelledby="projects-title" tabindex="-1">
-        <h2 id="projects-title">Selected projects</h2>
-        <article class="project">
-          <h3>Personal portfolio</h3>
-          <p>A responsive site with keyboard navigation and glass panels that respond to the cursor and respect reduced-motion settings.</p>
-          <a class="text-link" href="https://github.com/neoshi43/neoshi43.github.io">View source code <span aria-hidden="true">↗</span></a>
-        </article>
+          <nav class="detail-nav" aria-label="About page navigation">
+            <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            <a class="primary-link" href="#projects">Selected projects <span aria-hidden="true">→</span></a>
+          </nav>
+        </div>
       </section>
 
-      <footer class="details-footer">
-        <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
-      </footer>
-    </section>
+      <section class="detail-page" id="projects" aria-labelledby="projects-title" tabindex="-1">
+        <div class="detail-content">
+          <h2 id="projects-title">Selected projects</h2>
+          <article class="project">
+            <h3>Personal portfolio</h3>
+            <p>A responsive site with keyboard navigation and glass panels that respond to the cursor and respect reduced-motion settings.</p>
+            <a class="text-link" href="https://github.com/neoshi43/neoshi43.github.io">View source code <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <nav class="detail-nav" aria-label="Projects page navigation">
+            <a class="text-link" href="#about"><span aria-hidden="true">←</span> About me</a>
+            <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          </nav>
+        </div>
+      </section>
+    </div>
   </main>
   <script>
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");

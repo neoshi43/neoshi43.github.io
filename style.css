@@ -73,16 +73,19 @@ a:focus-visible {
   padding: clamp(1rem, 4vh, 2.5rem) var(--page-gutter) 1rem;
 }
 
-.hero {
-  grid-row: 2;
-  width: min(100%, 68rem);
-  padding: clamp(2.5rem, 10vmin, 7rem) clamp(1rem, 5vw, 4rem);
+.glass-panel {
   border: 1px solid rgb(255 255 255 / 65%);
-  border-radius: clamp(2rem, 6vw, 4rem);
   background: linear-gradient(145deg, rgb(255 255 255 / 16%), rgb(255 255 255 / 3%));
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   box-shadow: 0 20px 52px -25px rgb(37 87 138 / 31%);
+}
+
+.hero {
+  grid-row: 2;
+  width: min(100%, 68rem);
+  padding: clamp(2.5rem, 10vmin, 7rem) clamp(1rem, 5vw, 4rem);
+  border-radius: clamp(2rem, 6vw, 4rem);
   text-align: center;
 }
 
@@ -146,6 +149,29 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+.bio-card {
+  padding: clamp(1.375rem, 5vw, 4rem);
+  border-radius: clamp(1.5rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgb(255 255 255 / 32%), transparent 65%),
+    linear-gradient(145deg, rgb(255 255 255 / 16%), rgb(255 255 255 / 3%));
+}
+
+.bio-card .bio-lead {
+  max-width: 38ch;
+  margin-block: 1rem;
+  color: #142d46;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.bio-card p:last-child {
+  margin-bottom: 0;
+}
+
 .projects {
   margin-top: clamp(3rem, 8vw, 5rem);
 }
@@ -199,7 +225,7 @@ h1 {
     scroll-margin-top: var(--header-height);
   }
 
-  .hero {
+  .glass-panel {
     transform: perspective(1100px) var(--panel-motion, translate(0, 0));
     transition: transform 140ms ease-out;
   }
@@ -220,7 +246,7 @@ h1 {
     background-attachment: scroll;
   }
 
-  .hero {
+  .glass-panel {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }

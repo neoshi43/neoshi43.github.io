@@ -18,14 +18,42 @@
 }
 
 body {
+  isolation: isolate;
   margin: 0;
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: clip;
+}
+
+.page-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 20% 12%, #fafcf9, transparent 68%),
     linear-gradient(148deg, #eef4f1 12%, #d8e9e3 73%, #e6efe9);
-  background-attachment: fixed;
+}
+
+.page-backdrop::before,
+.page-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.page-backdrop::before {
+  background:
+    radial-gradient(ellipse at 75% 16%, #f2faf6, transparent 68%),
+    linear-gradient(145deg, #deeee7, #c5dfd4);
+  opacity: var(--about-opacity, 0);
+}
+
+.page-backdrop::after {
+  background:
+    radial-gradient(ellipse at 28% 15%, #f3f7fb, transparent 66%),
+    linear-gradient(145deg, #e3edf3, #c9dce8);
+  opacity: var(--projects-opacity, 0);
 }
 
 .site-header {
@@ -277,10 +305,6 @@ h1 {
 }
 
 @media (hover: none) {
-  body {
-    background-attachment: scroll;
-  }
-
   .glass-panel {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

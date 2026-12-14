@@ -98,7 +98,7 @@ h1 {
   font-size: clamp(2rem, 8.2vw, 6.25rem);
   font-weight: 750;
   line-height: 0.99;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.055em;
   text-wrap: balance;
 }
 
@@ -135,7 +135,7 @@ h1 {
   margin: 0;
   font-size: clamp(2.25rem, 6vw, 4rem);
   line-height: 1.05;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.045em;
 }
 
 .details p {
@@ -218,5 +218,10 @@ h1 {
 @media (hover: none) {
   body {
     background-attachment: scroll;
+  }
+
+  .hero {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

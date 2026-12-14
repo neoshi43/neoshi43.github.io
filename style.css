@@ -34,7 +34,7 @@ body {
 }
 
 .site-header a,
-.about-link {
+.text-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
@@ -44,9 +44,14 @@ body {
 }
 
 .site-header a:hover,
-.about-link:hover {
+.text-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+  outline: 2px solid #205b85;
+  outline-offset: 4px;
 }
 
 .wordmark {
@@ -106,34 +111,76 @@ h1 {
   text-wrap: balance;
 }
 
-.about-link {
-  grid-row: 3;
-  align-self: end;
-  margin-top: 0.75rem;
-  padding-inline: 0.75rem;
+.text-link {
   font-size: 0.95rem;
   font-weight: 650;
 }
 
-.about {
-  width: min(100% - var(--page-gutter) - var(--page-gutter), 44rem);
+.intro-link {
+  grid-row: 3;
+  align-self: end;
+  margin-top: 0.75rem;
+  padding-inline: 0.75rem;
+}
+
+.details {
+  width: min(100% - var(--page-gutter) - var(--page-gutter), 63rem);
   min-height: 100svh;
   margin-inline: auto;
   padding-block: clamp(3rem, 9vw, 7rem);
   border-top: 1px solid rgb(20 45 70 / 15%);
 }
 
-.about h2 {
+.details h2 {
   margin: 0;
   font-size: clamp(2.25rem, 6vw, 4rem);
+  line-height: 1.05;
   letter-spacing: -0.05em;
 }
 
-.about p {
+.details p {
+  max-width: 64ch;
   color: #304f6b;
   font-size: clamp(1rem, 2.5vw, 1.125rem);
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+
+.projects {
+  margin-top: clamp(3rem, 8vw, 5rem);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.project {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 72%);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 28%);
+}
+
+.project h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+.project p {
+  margin-block: 0.75rem 0;
+  font-size: 1rem;
+}
+
+.project .text-link {
+  margin-top: 0.5rem;
+}
+
+.details-footer {
+  margin-top: clamp(2rem, 6vw, 3.5rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -143,7 +190,7 @@ h1 {
   }
 
   .intro-screen,
-  .about {
+  .details {
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
